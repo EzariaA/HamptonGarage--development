@@ -60,6 +60,35 @@
     <section class="storefront-listings-section">
         <h3 class="listings-heading" id="listingsHeading">Listings</h3>
         <div class="listing-grid" id="listingGrid"></div>
+        <!-- SELLER REVIEWS: shows the average rating, the review form and the list of reviews.
+         reviews.js fills this section in using /api/storefronts/<id>/reviews
+            Lines 63 -91 added by Ezaria Alexander 12/3/26  -->
+        <section id="reviewsSection" style="margin-top:2rem;">
+        <h3 class="listings-heading">Reviews</h3>
+
+        <!-- Average rating and number of reviews (reviews.js replaces "Loading reviews...") -->
+        <p id="reviewSummary">Loading reviews...</p>
+
+        <!-- Review form. Hidden by default; reviews.js shows it only if the logged-in user
+             bought from this storefront, is not the owner, and has not reviewed that order yet -->
+        <form id="reviewForm" style="display:none; margin-bottom:1rem;">
+            <label for="reviewRating">Your rating</label>
+            <!-- The values 1-5 are sent to the server as the rating -->
+            <select id="reviewRating">
+                <option value="5">5 - Great</option>
+                <option value="4">4 - Good</option>
+                <option value="3">3 - Okay</option>
+                <option value="2">2 - Poor</option>
+                <option value="1">1 - Bad</option>
+            </select>
+            <textarea id="reviewComment" maxlength="500" rows="3" style="display:block; width:100%; margin:0.5rem 0;" placeholder="How was your experience? (optional)"></textarea>
+            <button type="submit">Post review</button>
+            <!-- Error messages from the server appear here (for example "You can review a storefront once after buying from it.") -->
+            <p id="reviewMessage"></p>
+        </form>
+
+        <!-- The posted reviews are drawn here by reviews.js -->
+        <div id="reviewList"></div>
     </section>
 
     <div class="listing-lightbox" id="listingLightbox">
@@ -77,4 +106,5 @@
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/storefront_view.js') }}"></script>
+<script src="{{ url_for('static', filename='js/reviews.js') }}"></script>
 {% endblock %}

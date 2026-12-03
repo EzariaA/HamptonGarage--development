@@ -339,7 +339,23 @@ def create_vault_tables():
             );
         """
         cur.execute(create_order_items_table)
-
+   # ________________________________________________________
+        # REVIEWS TABLE (Buyer reviews of a storefront)
+        # added by Ezaria Alexander 12/3/2026
+        # ________________________________________________________
+        create_reviews_table = """
+            CREATE TABLE IF NOT EXISTS reviews (
+                id SERIAL PRIMARY KEY,
+                storefront_id INTEGER NOT NULL REFERENCES storefronts(id) ON DELETE CASCADE,
+                buyer_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+                rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+                comment TEXT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE (order_id, storefront_id)
+            );
+        """
+        cur.execute(create_reviews_table)
         conn.commit()
 
         logger.info("DATABASE INITIALIZED: users, storefronts, listings, listing_images, listing_sizes, purchases, wishlist, returns, cart_items, orders, and order_items tables are ready.")
