@@ -12,7 +12,7 @@ CSC 404 - Fall '26
 
 ## Live Deployment
 
-**http://the-vault-env.eba-a7vun5tm.us-east-2.elasticbeanstalk.com**
+**http://hamptongarage-env.eba-7hcq7de4.us-east-2.elasticbeanstalk.com/**
 
 ---
 
@@ -203,14 +203,21 @@ The test database name has to end in `_test`; the tests refuse to run otherwise.
 
 ## Team
 
+### CSC 404, Fall '26 (current team)
+
 | Name | Role |
 |---|---|
-| David Jackson | Project Manager, Admin backend & frontend |
-| Elali McNair | Co-PM, Wishlist & Purchase backend, Create Listing frontend |
-| Ryan Grimes | Systems & Security Lead, Auth backend, Login/Signup/Cart frontend |
-| Day Ekoi | Cloud Deployment Lead, Storefront & Listings backend & frontend, Returns system, AWS deployment |
-| Madison Boyd | Documentation Lead, User & Account Settings backend & frontend |
-| Kaila Roberts | Database & App Support, Checkout backend and frontend |
+| Ezaria Alexander | Project Manager, Backend Developer |
+| Ava Bell | Database and Application Support Lead |
+| Clarence Bostic | Cloud Deployment Lead |
+| Makena Jelks | Documentation Lead |
+| Mattie Edozie | Assistant Document Lead |
+| Mason Johnson | QA / Test Lead, Frontend Developer |
+| Kyle Lewis | Systems and Security Planning Lead |
+
+### Original team (CSC 405, Spring '26)
+
+David Jackson, Elali McNair, Ryan Grimes, Day Ekoi, Madison Boyd and Kaila Roberts built the first version of the app, which our team adopted and extended.
 
 ---
 
